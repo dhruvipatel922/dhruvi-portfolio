@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Dhruvi Nonghanvadra | Contact</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --page: #edf2f8;
+      --card: #ffffff;
+      --ink: #17263d;
+      --muted: #52647b;
+      --line: #dce5ef;
+      --accent: #245cc5;
+      --chip: #eaf1ff;
+      --glow: #b9d6ff;
+      --glow2: #c6eee9;
+      --shadow: 0 24px 65px rgba(29, 54, 92, .14);
+    }
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --page: #101827;
+      --card: #192438;
+      --ink: #edf4ff;
+      --muted: #b4c3d8;
+      --line: #34445c;
+      --accent: #a8c6ff;
+      --chip: #263956;
+      --glow: #254578;
+      --glow2: #174c51;
+      --shadow: 0 24px 65px rgba(0, 0, 0, .3);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100svh;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(ellipse at 12% 12%, var(--glow), transparent 43%),
+        radial-gradient(ellipse at 90% 85%, var(--glow2), transparent 42%),
+        var(--page);
+    }
+    .page {
+      width: min(100% - 32px, 560px);
+      position: relative;
+      z-index: 1;
+      margin: 0 auto;
+      padding: clamp(20px, 5vh, 44px) 0;
+    }
+    .toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 20px;
+    }
+    .brand {
+      font-size: .78rem;
+      font-weight: 700;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .toolbar {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 14px;
+    }
+    .brand {
+      display: grid;
+      place-items: center;
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #245cc5, #168478);
+      color: white;
+      text-decoration: none;
+      letter-spacing: -.05em;
+      font-size: 1rem;
+    }
+    .navigation {
+      display: flex;
+      justify-content: center;
+      gap: 4px;
+      overflow-x: auto;
+      scrollbar-width: thin;
+    }
+    .navigation a {
+      flex: none;
+      padding: 8px 10px;
+      border-radius: 9px;
+      color: var(--muted);
+      text-decoration: none;
+      font-size: .85rem;
+      font-weight: 650;
+    }
+    .navigation a[aria-current="page"] { background: var(--chip); color: var(--accent); }
+    .navigation a:hover { background: var(--chip); color: var(--accent); }
+    .navigation a:focus-visible, .brand:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .detail-list { display: grid; gap: 10px; margin: 16px 0 0; padding: 0; list-style: none; }
+    .detail-list li { border: 1px solid var(--line); border-radius: 12px; padding: 12px; }
+    .detail-list h2 { margin: 0 0 4px; }
+    .detail-list p { margin: 0; color: var(--muted); line-height: 1.45; }
+    .toggle-wrap { position: relative; }
+    .toggle {
+      width: 44px;
+      height: 44px;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      color: var(--ink);
+      background: var(--card);
+      cursor: pointer;
+    }
+    .toggle:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+    .toggle svg { width: 22px; height: 22px; }
+    .sun { display: none; }
+    [data-theme="dark"] .sun { display: block; }
+    [data-theme="dark"] .moon { display: none; }
+    .tooltip {
+      position: absolute;
+      z-index: 2;
+      right: 0;
+      top: calc(100% + 8px);
+      white-space: nowrap;
+      padding: 7px 11px;
+      border-radius: 8px;
+      background: var(--ink);
+      color: var(--card);
+      font-size: .78rem;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .toggle-wrap:not(.dismissed) .toggle:focus-visible + .tooltip { opacity: 1; visibility: visible; }
+    @media (hover: hover) {
+      .toggle-wrap:not(.dismissed):hover .tooltip { opacity: 1; visibility: visible; }
+    }
+    .card {
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      background: var(--card);
+      box-shadow: var(--shadow);
+    }
+    .cover {
+      height: clamp(76px, 15vw, 100px);
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(120deg, #17396d, #2865a9 55%, #138a88);
+    }
+    .cover svg { width: 100%; height: 100%; display: block; }
+    .content { padding: 0 clamp(16px, 4vw, 26px) 20px; }
+    .avatar {
+      position: relative;
+      width: 64px;
+      height: 64px;
+      margin-top: -32px;
+      border: 5px solid var(--card);
+      border-radius: 18px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, #245cc5, #168478);
+      color: white;
+      font-size: 1.35rem;
+      font-weight: 750;
+      letter-spacing: -.06em;
+      box-shadow: 0 5px 16px rgba(0, 0, 0, .14);
+    }
+    .avatar-wrap {
+      position: relative;
+      width: max-content;
+      margin-top: -32px;
+    }
+    .avatar-wrap .avatar { margin-top: 0; overflow: hidden; }
+    .avatar img { width: 100%; height: 100%; object-fit: cover; }
+    .avatar img[hidden], .avatar-initials[hidden] { display: none; }
+    .edit-photo {
+      position: absolute;
+      right: -9px;
+      bottom: -3px;
+      width: 30px;
+      height: 30px;
+      display: grid;
+      place-items: center;
+      border: 2px solid var(--card);
+      border-radius: 50%;
+      background: var(--accent);
+      color: var(--card);
+      cursor: pointer;
+    }
+    .edit-photo svg { width: 15px; height: 15px; }
+    .edit-photo:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    .photo-status { color: var(--muted); font-size: .8rem; margin: 5px 0 0; }
+    .photo-status:empty { display: none; }
+    .eyebrow {
+      margin: 8px 0 2px;
+      font-size: .72rem;
+      font-weight: 750;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+    h1 {
+      margin: 0;
+      font-size: clamp(1.65rem, 5.7vw, 2.35rem);
+      line-height: 1.13;
+      letter-spacing: -.045em;
+      overflow-wrap: anywhere;
+    }
+    .role { margin: 4px 0 0; color: var(--muted); font-size: clamp(1.05rem, 3vw, 1.3rem); }
+    .section { border-top: 1px solid var(--line); margin-top: 12px; padding-top: 10px; }
+    h2 { font-size: 1rem; margin: 0 0 7px; letter-spacing: -.015em; }
+    .about { margin: 0; color: var(--muted); line-height: 1.45; }
+    .skills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 0;
+      margin: 0;
+      list-style: none;
+    }
+    .skills li {
+      background: var(--chip);
+      color: var(--accent);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 4px 9px;
+      font-size: .88rem;
+      font-weight: 650;
+    }
+    .footer { text-align: center; color: var(--muted); font-size: .8rem; margin: 20px 0 0; }
+    body { isolation: isolate; }
+    .glows, #particles {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      width: 100%;
+      height: 100%;
+    }
+    .glows {
+      z-index: 0;
+      overflow: hidden;
+    }
+    .glows::before, .glows::after {
+      content: "";
+      position: absolute;
+      width: clamp(180px, 35vw, 480px);
+      aspect-ratio: 1;
+      border-radius: 50%;
+      filter: blur(55px);
+      opacity: .52;
+    }
+    .glows::before { top: 8%; left: -8%; background: var(--glow); }
+    .glows::after { bottom: 0; right: -6%; background: var(--glow2); }
+    #particles { z-index: 0; }
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    .role { min-height: 1.5em; line-height: 1.5; color: var(--accent); font-weight: 600; font-size: .95rem; }
+    .typing-cursor {
+      display: inline-block;
+      width: 2px;
+      height: 1em;
+      margin-left: 3px;
+      vertical-align: -.1em;
+      background: currentColor;
+      animation: blink .8s step-end infinite;
+    }
+    @keyframes blink { 50% { opacity: 0; } }
+    .location {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      margin: 3px 0 0;
+      color: var(--muted);
+      font-size: .88rem;
+    }
+    .location svg { width: 16px; height: 16px; flex: none; }
+    @keyframes appear {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes chip-in {
+      from { opacity: 0; transform: translateY(5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .card { animation: appear .55s ease both; transition: box-shadow .25s; }
+      .card:hover { box-shadow: 0 28px 70px rgba(29, 54, 92, .2); }
+      .skills li {
+        animation: chip-in .4s ease both;
+        animation-delay: calc(.12s + var(--i, 0) * .06s);
+        transition: transform .2s, background .2s, border-color .2s;
+      }
+      .skills li:hover { animation: none; transform: translateY(-3px); border-color: var(--accent); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      #particles, .typing-cursor { display: none; }
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
+    @media (max-width: 480px) {
+      .page { padding: 24px 0; }
+      .card { border-radius: 19px; }
+      .avatar { width: 58px; height: 58px; border-radius: 16px; }
+      .avatar-wrap { margin-top: -29px; }
+      .toolbar { margin-bottom: 14px; grid-template-columns: auto minmax(0, 1fr) auto; gap: 8px; }
+      .navigation { justify-content: flex-start; }
+      .navigation a { padding: 8px; font-size: .8rem; }
+    }
+    @keyframes chip-in {
+      from { opacity: 0; transform: translateY(5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .toggle { transition: background .2s, color .2s; }
+      .toggle:hover { color: var(--accent); }
+    }
+    .contact-intro { margin: 5px 0 0; color: var(--accent); font-weight: 650; font-size: .95rem; }
+    .availability { margin: 20px 0 10px; padding: 14px; border: 1px solid var(--line); border-radius: 13px; background: var(--chip); }
+    .availability h2 { margin: 0 0 5px; }
+    .availability p, .contact-note { margin: 0; color: var(--muted); line-height: 1.5; font-size: .92rem; }
+    .contact-note { margin-bottom: 18px; }
+    .contact-list { display: grid; gap: 9px; list-style: none; padding: 0; margin: 0; }
+    .contact-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 11px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      color: var(--ink);
+      text-decoration: none;
+      min-width: 0;
+      background: var(--card);
+    }
+    .contact-icon {
+      display: grid;
+      place-items: center;
+      width: 38px;
+      height: 38px;
+      flex: none;
+      border-radius: 11px;
+      background: var(--chip);
+      color: var(--accent);
+    }
+    .contact-icon svg { width: 20px; height: 20px; }
+    .contact-text { min-width: 0; overflow-wrap: anywhere; }
+    .contact-text strong, .contact-text span { display: block; }
+    .contact-text strong { font-size: .94rem; }
+    .contact-text span { color: var(--muted); font-size: .84rem; }
+    .contact-row:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    @keyframes contact-in {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .contact-list li { animation: contact-in .55s ease both; animation-delay: calc(var(--order) * .1s + .15s); }
+      a.contact-row { transition: transform .22s ease, border-color .22s ease; }
+      a.contact-row:hover { transform: translateY(-3px); border-color: var(--accent); }
+    }
+    @media (max-width: 380px) {
+      .contact-row { gap: 9px; padding: 9px; }
+      .contact-icon { width: 34px; height: 34px; }
+    }
+    .contact-row { padding: 0; gap: 0; }
+    .contact-main {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex: 1;
+      min-width: 0;
+      padding: 11px;
+      color: inherit;
+      text-decoration: none;
+      border-radius: inherit;
+    }
+    .contact-row:has(.copy-email) .contact-main { padding-right: 4px; }
+    .copy-email {
+      flex: none;
+      margin-right: 10px;
+      min-height: 34px;
+      padding: 5px 9px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--chip);
+      color: var(--accent);
+      font: inherit;
+      font-size: .78rem;
+      cursor: pointer;
+    }
+    .contact-main:focus-visible, .copy-email:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    @media (max-width: 380px) {
+      .contact-row { padding: 0; }
+      .contact-main { padding: 9px; gap: 9px; }
+      .copy-email { margin-right: 7px; }
+    }
+    @keyframes content-appear {
+      from { opacity: 0; translate: 0 7px; }
+      to { opacity: 1; translate: 0 0; }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .toolbar, .footer { animation: content-appear .55s ease both; }
+      .footer { animation-delay: .25s; }
+      .content > h1, .content > .eyebrow, .content > .role,
+      .content > .location, .content > .section, .content > .resume-section,
+      .content > .experience-intro, .content > .contact-intro,
+      .content > .availability, .content > .contact-note, .projects-heading {
+        animation: content-appear .55s ease both;
+      }
+      .content > .section, .content > .resume-section, .content > .availability,
+      .content > .contact-note { animation-delay: .15s; }
+      .brand, .navigation a, .resume-download, .toggle, .edit-photo {
+        transition: transform .22s ease, background .22s ease, color .22s ease;
+      }
+      .brand:hover, .resume-download:hover, .toggle:hover, .edit-photo:hover { transform: translateY(-2px); }
+      .resume-download:hover { border-color: var(--accent); }
+      .content > h1:hover, .content > .eyebrow:hover { color: var(--accent); }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .skills li, .contact-row, .detail-list li, .timeline-card {
+        transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease;
+      }
+      .skills li:hover, .detail-list li:hover { transform: translateY(-2px); border-color: var(--accent); }
+      .contact-row:has(a:hover), .contact-row:has(button:hover) { border-color: var(--accent); }
+      .copy-email { transition: transform .2s ease; }
+      .copy-email:hover { transform: translateY(-2px); }
+    }
+    .toolbar { position: relative; z-index: 3; }
+    .toggle-wrap { z-index: 4; }
+  </style>
+  <link rel="stylesheet" href="portfolio-export.css">
+</head>
+<body>
+  <div class="glows" aria-hidden="true"></div>
+  <canvas id="particles" aria-hidden="true"></canvas>
+  <main class="page">
+    <div class="toolbar">
+      <a class="brand" href="index.html" aria-label="Dhruvi Nonghanvadra home">DN</a>
+      <nav class="navigation" aria-label="Main navigation">
+        <a href="index.html">About</a>
+        <a href="experience.html">Experience</a>
+        <a href="projects.html">Projects</a>
+        <a href="contact.html" aria-current="page">Contact</a>
+      </nav>
+      <div class="toggle-wrap">
+        <button class="toggle" id="theme-toggle" type="button" aria-label="Switch to dark mode" aria-describedby="theme-tip">
+          <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20.5 14.3A8.7 8.7 0 0 1 9.7 3.5a8.7 8.7 0 1 0 10.8 10.8Z"/>
+          </svg>
+          <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>
+          </svg>
+        </button>
+        <span class="tooltip" id="theme-tip" role="tooltip">Switch to dark mode</span>
+      </div>
+    </div>
+    <article class="card" aria-labelledby="page-title">
+      <div class="content" style="padding-top: 18px">
+        <h1 id="page-title">Contact</h1>
+        <p class="contact-intro">Let’s talk</p>
+        <section class="availability" aria-labelledby="availability-title">
+          <h2 id="availability-title">I’m looking for SDE roles</h2>
+          <p>Open to new roles in Bangalore and beyond.</p>
+        </section>
+        <p class="contact-note">If you have a team that values full-stack experience and fast learners, I’d like to hear about it.</p>
+        <ul class="contact-list" aria-label="Contact details">
+          <li style="--order: 0">
+            <div class="contact-row">
+              <a class="contact-main" href="mailto:dhruvinonghanvadra9@gmail.com">
+                <span class="contact-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span>
+                <span class="contact-text"><strong>Email</strong><span>dhruvinonghanvadra9@gmail.com</span></span>
+              </a>
+              <button type="button" class="copy-email" id="copy-email" aria-label="Copy email address">Copy</button>
+            </div>
+          </li>
+          <li style="--order: 1">
+            <div class="contact-row">
+              <a class="contact-main" href="https://www.linkedin.com/in/dhruvi-nonghanvadra/" target="_blank" rel="noopener">
+                <span class="contact-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9v10m0-14v.1M10 19V9m0 4a4 4 0 0 1 8 0v6"/></svg></span>
+                <span class="contact-text"><strong>LinkedIn</strong><span>linkedin.com/in/dhruvi-nonghanvadra</span></span>
+              </a>
+            </div>
+          </li>
+          <li style="--order: 2">
+            <div class="contact-row">
+              <a class="contact-main" href="tel:+919104788501">
+                <span class="contact-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3 4 5c-1 7 8 16 15 15l2-3-5-3-2 2c-3-1-5-3-6-6l2-2z"/></svg></span>
+                <span class="contact-text"><strong>Phone</strong><span>+919104788501</span></span>
+              </a>
+            </div>
+          </li>
+          <li style="--order: 3">
+            <div class="contact-row">
+              <a class="contact-main" href="https://github.com/dhruvipatel922" target="_blank" rel="noopener">
+                <span class="contact-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-4 1-4-2-6-3m12 5v-4c0-1-.3-2-1-2 4-.4 7-2 7-7 0-2-1-3-2-4 0-1 0-2-.4-3-2 0-3 1-4 2a14 14 0 0 0-7 0C6 2 5 1 4 1c-.5 1-.5 2 0 3-1 1-2 2-2 4 0 5 3 7 7 7-.7.7-1 1.5-1 3v3"/></svg></span>
+                <span class="contact-text"><strong>GitHub</strong><span>github.com/dhruvipatel922</span></span>
+              </a>
+            </div>
+          </li>
+          <li style="--order: 4">
+            <div class="contact-row">
+              <span class="contact-main">
+                <span class="contact-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
+                <span class="contact-text"><strong>Address</strong><span>Bangalore, India</span></span>
+              </span>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </article>
+    <p class="footer">Personal profile</p>
+  </main>
+  <script>
+    const root = document.documentElement;
+    const toggle = document.getElementById('theme-toggle');
+    const tip = document.getElementById('theme-tip');
+    const systemTheme = window.matchMedia('(prefers-color-scheme: dark)');
+    let savedTheme;
+    try { savedTheme = localStorage.getItem('profile-theme'); } catch (_) {}
+    function applyTheme(theme) {
+      root.dataset.theme = theme;
+      const label = 'Switch to ' + (theme === 'dark' ? 'light' : 'dark') + ' mode';
+      toggle.setAttribute('aria-label', label);
+      tip.textContent = label;
+    }
+    applyTheme(savedTheme === 'dark' || savedTheme === 'light' ? savedTheme : systemTheme.matches ? 'dark' : 'light');
+    toggle.addEventListener('click', () => {
+      savedTheme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+      toggle.parentElement.classList.add('dismissed');
+      applyTheme(savedTheme);
+      try { localStorage.setItem('profile-theme', savedTheme); } catch (_) {}
+    });
+    toggle.parentElement.addEventListener('pointerleave', () => toggle.parentElement.classList.remove('dismissed'));
+    toggle.addEventListener('blur', () => toggle.parentElement.classList.remove('dismissed'));
+    systemTheme.addEventListener('change', event => {
+      if (savedTheme !== 'dark' && savedTheme !== 'light') applyTheme(event.matches ? 'dark' : 'light');
+    });
+
+    const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const roleText = document.getElementById('typed-role');
+    const roles = ['Software Engineer', 'Software developer', 'Always Programming and Debugging', 'Aspiring SDE'];
+    let roleTimer;
+    function startTyping() {
+      clearTimeout(roleTimer);
+      return;
+      let index = 0, length = roles[0].length, deleting = true;
+      function tick() {
+        if (deleting) {
+          length--;
+          roleText.textContent = roles[index].slice(0, length);
+          if (length === 0) {
+            index = (index + 1) % roles.length;
+            deleting = false;
+            roleTimer = setTimeout(tick, 250);
+          } else roleTimer = setTimeout(tick, 35);
+        } else {
+          length++;
+          roleText.textContent = roles[index].slice(0, length);
+          if (length === roles[index].length) {
+            deleting = true;
+            roleTimer = setTimeout(tick, 1700);
+          } else roleTimer = setTimeout(tick, 65);
+        }
+      }
+      roleTimer = setTimeout(tick, 1800);
+    }
+
+    const canvas = document.getElementById('particles');
+    const ctx = canvas.getContext('2d');
+    let dots = [], width = 0, height = 0, frame = 0, last = 0;
+    function resizeParticles() {
+      width = window.innerWidth;
+      height = window.innerHeight;
+      const ratio = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.round(width * ratio);
+      canvas.height = Math.round(height * ratio);
+      if (!ctx) return;
+      ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+      const count = Math.min(85, Math.max(16, Math.round(width * height / 18000)));
+      dots = Array.from({ length: count }, () => ({
+        x: Math.random() * width, y: Math.random() * height,
+        vx: (Math.random() - .5) * 13, vy: (Math.random() - .5) * 13,
+        radius: 1.3 + Math.random() * 1.4
+      }));
+    }
+    function drawParticles(time) {
+      if (!ctx || motion.matches || document.hidden) return;
+      const dt = last ? Math.min((time - last) / 1000, .05) : 0;
+      last = time;
+      ctx.clearRect(0, 0, width, height);
+      const dark = root.dataset.theme === 'dark';
+      const color = dark ? '71, 194, 183' : '34, 91, 153';
+      const reach = 115;
+      for (let i = 0; i < dots.length; i++) {
+        const a = dots[i];
+        a.x += a.vx * dt;
+        a.y += a.vy * dt;
+        if (a.x < 0 || a.x > width) { a.vx *= -1; a.x = Math.max(0, Math.min(width, a.x)); }
+        if (a.y < 0 || a.y > height) { a.vy *= -1; a.y = Math.max(0, Math.min(height, a.y)); }
+        for (let j = i + 1; j < dots.length; j++) {
+          const b = dots[j], distance = Math.hypot(a.x - b.x, a.y - b.y);
+          if (distance < reach) {
+            ctx.strokeStyle = 'rgba(' + color + ',' + ((1 - distance / reach) * (dark ? .35 : .52)) + ')';
+            ctx.lineWidth = .8;
+            ctx.beginPath();
+            ctx.moveTo(a.x, a.y);
+            ctx.lineTo(b.x, b.y);
+            ctx.stroke();
+          }
+        }
+        ctx.fillStyle = 'rgba(' + color + ',' + (dark ? .55 : .7) + ')';
+        ctx.beginPath();
+        ctx.arc(a.x, a.y, a.radius, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      frame = requestAnimationFrame(drawParticles);
+    }
+    function updateMotion() {
+      cancelAnimationFrame(frame);
+      last = 0;
+      startTyping();
+      if (!motion.matches && !document.hidden && ctx) {
+        resizeParticles();
+        frame = requestAnimationFrame(drawParticles);
+      } else if (ctx) ctx.clearRect(0, 0, width, height);
+    }
+    window.addEventListener('resize', resizeParticles);
+    document.addEventListener('visibilitychange', () => {
+      cancelAnimationFrame(frame);
+      last = 0;
+      if (document.hidden) clearTimeout(roleTimer);
+      else updateMotion();
+    });
+    motion.addEventListener('change', updateMotion);
+    updateMotion();
+    const copyButton = document.getElementById('copy-email');
+    let copyTimer;
+    copyButton.addEventListener('click', async () => {
+      const email = document.querySelector('.contact-main[href^="mailto:"]').getAttribute('href').slice(7);
+      let copied = false;
+      try {
+        await navigator.clipboard.writeText(email);
+        copied = true;
+      } catch (_) {
+        const field = document.createElement('textarea');
+        field.value = email;
+        field.style.position = 'fixed';
+        field.style.opacity = '0';
+        document.body.appendChild(field);
+        field.select();
+        try { copied = document.execCommand('copy'); } catch (_) {}
+        field.remove();
+        copyButton.focus();
+      }
+      clearTimeout(copyTimer);
+      copyButton.textContent = copied ? 'Copied!' : 'Try again';
+      copyTimer = setTimeout(() => { copyButton.textContent = 'Copy'; }, 2000);
+    });
+  </script>
+  <script src="vendor/jspdf.umd.min.js"></script>
+  <script src="vendor/pdf-lib.min.js"></script>
+  <script src="portfolio-export-data.js"></script>
+  <script src="portfolio-export.js"></script>
+</body>
+</html>
