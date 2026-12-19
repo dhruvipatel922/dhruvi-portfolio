@@ -1,4 +1,4 @@
-﻿# Dhruvi Nonghanvadra | Portfolio
+# Dhruvi Nonghanvadra | Portfolio
 
 A responsive, four-page personal portfolio for a Software Engineer. The site includes a profile photo editor, light and dark themes, animated backgrounds, and a PDF export with the resume appended.
 
@@ -25,7 +25,7 @@ Then visit [http://localhost:8000](http://localhost:8000).
 
 ## Features
 
-- Responsive layouts and horizontally scrollable navigation on small screens
+- Responsive layouts with a separate navigation row on small screens
 - Light and dark themes with a saved preference
 - Profile photo upload and local browser storage
 - Animated particles, entrance effects, and hover interactions
